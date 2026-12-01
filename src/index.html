@@ -3,63 +3,238 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OutfitIA</title>
+    <title>OutfitIA | Tu estilo, armado con IA</title>
+    <style>
+        :root {
+            --morado: #6b21a8;
+            --morado-claro: #8b5cf6;
+            --rosa: #ec4899;
+            --lavanda: #f3e8ff;
+            --crema: #fdfaff;
+            --texto: #2e1a47;
+            --gris: #6b5b7b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: var(--texto);
+            background: var(--crema);
+            line-height: 1.6;
+        }
+
+        .contenedor { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+        /* Barra de navegación */
+        nav {
+            background: white;
+            box-shadow: 0 2px 12px rgba(107, 33, 168, 0.08);
+            position: sticky; top: 0; z-index: 10;
+        }
+        nav .contenedor {
+            display: flex; justify-content: space-between; align-items: center;
+            height: 68px;
+        }
+        .logo { font-size: 1.6rem; font-weight: 800; color: var(--morado); }
+        .logo span { color: var(--rosa); }
+        nav ul { display: flex; gap: 28px; list-style: none; }
+        nav a { color: var(--texto); text-decoration: none; font-weight: 600; }
+        nav a:hover { color: var(--rosa); }
+
+        /* Sección principal */
+        .hero {
+            background: linear-gradient(135deg, var(--lavanda) 0%, #fce7f3 100%);
+            padding: 72px 0;
+        }
+        .hero .contenedor {
+            display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center;
+        }
+        .etiqueta {
+            display: inline-block; background: white; color: var(--morado);
+            padding: 6px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 700;
+            margin-bottom: 18px;
+        }
+        .hero h1 { font-size: 3rem; line-height: 1.1; margin-bottom: 8px; color: var(--morado); }
+        .hero h2 { font-size: 1.6rem; font-weight: 600; margin-bottom: 18px; }
+        .hero p { color: var(--gris); font-size: 1.08rem; margin-bottom: 14px; }
+        .invitacion { color: var(--texto) !important; }
+
+        .boton {
+            display: inline-block; margin-top: 12px;
+            background: linear-gradient(90deg, var(--morado), var(--rosa));
+            color: white; text-decoration: none; font-weight: 700; font-size: 1.05rem;
+            padding: 14px 34px; border-radius: 999px;
+            box-shadow: 0 8px 20px rgba(236, 72, 153, 0.3);
+            transition: transform 0.2s;
+        }
+        .boton:hover { transform: translateY(-3px); }
+
+        .banner svg { width: 100%; height: auto; filter: drop-shadow(0 12px 24px rgba(107, 33, 168, 0.15)); }
+
+        /* Por qué usarlo */
+        .porque { padding: 72px 0; text-align: center; }
+        .titulo-seccion { font-size: 2.1rem; color: var(--morado); margin-bottom: 12px; }
+        .porque > .contenedor > p { max-width: 720px; margin: 0 auto 44px; color: var(--gris); }
+
+        .beneficios { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+        .tarjeta {
+            background: white; padding: 28px 22px; border-radius: 18px; text-align: left;
+            box-shadow: 0 6px 20px rgba(107, 33, 168, 0.08);
+            border-top: 5px solid var(--morado-claro);
+        }
+        .tarjeta:nth-child(even) { border-top-color: var(--rosa); }
+        .icono { font-size: 2rem; margin-bottom: 10px; }
+        .tarjeta h3 { font-size: 1.1rem; margin-bottom: 8px; }
+        .tarjeta p { color: var(--gris); font-size: 0.95rem; }
+
+        /* Llamado a la acción */
+        .cta {
+            background: var(--morado); color: white; text-align: center; padding: 56px 24px;
+        }
+        .cta h2 { font-size: 2rem; margin-bottom: 10px; }
+        .cta p { opacity: 0.9; margin-bottom: 10px; }
+        .cta .boton { background: white; color: var(--morado); box-shadow: none; }
+
+        /* Contacto */
+        .contacto { padding: 72px 0; }
+        .contacto .titulo-seccion { text-align: center; margin-bottom: 36px; }
+        .datos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+        .dato {
+            background: var(--lavanda); border-radius: 18px; padding: 26px; text-align: center;
+        }
+        .dato strong { display: block; color: var(--morado); margin: 6px 0 4px; }
+        .dato span { color: var(--gris); }
+
+        footer {
+            background: var(--texto); color: #d8cce6; text-align: center;
+            padding: 22px; font-size: 0.9rem;
+        }
+
+        /* Celulares */
+        @media (max-width: 820px) {
+            .hero .contenedor, .datos { grid-template-columns: 1fr; }
+            .beneficios { grid-template-columns: 1fr 1fr; }
+            nav ul { display: none; }
+            .hero h1 { font-size: 2.3rem; }
+        }
+    </style>
 </head>
 <body>
-    <header>
-        <h1>OutfitIA</h1>
-        <h2>Tu estilo de Pinterest, convertido en outfits reales</h2>
+    <nav>
+        <div class="contenedor">
+            <div class="logo">Outfit<span>IA</span></div>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#beneficios">Beneficios</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero" id="inicio">
+        <div class="contenedor">
+            <div>
+                <span class="etiqueta">✨ Moda + Inteligencia Artificial</span>
+                <h1>OutfitIA</h1>
+                <h2>Tu estilo de Pinterest, convertido en outfits reales</h2>
+                <p>
+                    OutfitIA se conecta a tus tableros de Pinterest, aprende qué colores,
+                    prendas y tendencias te gustan, y usa inteligencia artificial para
+                    proponerte combinaciones de ropa listas para usar, según la ocasión
+                    y el clima del día.
+                </p>
+                <p class="invitacion">
+                    <strong>Deja de pensar qué ponerte.</strong>
+                    Conecta tu Pinterest y descubre hoy mismo tu próximo outfit favorito.
+                </p>
+                <a href="#" class="boton">Comienza ahora</a>
+            </div>
+
+            <!-- Banner del proyecto -->
+            <div class="banner">
+                <svg viewBox="0 0 720 220" role="img" aria-label="Banner de OutfitIA">
+                    <rect width="720" height="220" rx="16" fill="#ffffff"/>
+                    <path d="M110 70 q0 -22 20 -22 q20 0 20 18 q0 12 -20 20 v10" fill="none" stroke="#6b21a8" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M60 140 L130 96 L200 140 Z" fill="none" stroke="#6b21a8" stroke-width="5" stroke-linejoin="round"/>
+                    <path d="M260 80 l30 -15 h40 l30 15 l-15 30 l-15 -8 v70 h-60 v-70 l-15 8 Z" fill="#ec4899"/>
+                    <path d="M440 65 h40 l8 35 l30 80 h-116 l30 -80 Z" fill="#8b5cf6"/>
+                    <path d="M600 70 l8 22 l22 8 l-22 8 l-8 22 l-8 -22 l-22 -8 l22 -8 Z" fill="#f59e0b"/>
+                    <path d="M650 130 l5 13 l13 5 l-13 5 l-5 13 l-5 -13 l-13 -5 l13 -5 Z" fill="#f59e0b"/>
+                    <text x="360" y="208" text-anchor="middle" font-family="Arial" font-size="16" fill="#6b21a8">Pinterest + Inteligencia Artificial = tu outfit ideal</text>
+                </svg>
+            </div>
+        </div>
     </header>
 
     <main>
-        <!-- Banner del proyecto -->
-        <section>
-            <svg width="720" height="220" viewBox="0 0 720 220" role="img" aria-label="Banner de OutfitIA">
-                <rect width="720" height="220" rx="16" fill="#f3e8ff"/>
-                <!-- Gancho -->
-                <path d="M110 70 q0 -22 20 -22 q20 0 20 18 q0 12 -20 20 v10" fill="none" stroke="#6b21a8" stroke-width="5" stroke-linecap="round"/>
-                <path d="M60 140 L130 96 L200 140 Z" fill="none" stroke="#6b21a8" stroke-width="5" stroke-linejoin="round"/>
-                <!-- Playera -->
-                <path d="M260 80 l30 -15 h40 l30 15 l-15 30 l-15 -8 v70 h-60 v-70 l-15 8 Z" fill="#ec4899"/>
-                <!-- Vestido -->
-                <path d="M440 65 h40 l8 35 l30 80 h-116 l30 -80 Z" fill="#8b5cf6"/>
-                <!-- Destellos IA -->
-                <path d="M600 70 l8 22 l22 8 l-22 8 l-8 22 l-8 -22 l-22 -8 l22 -8 Z" fill="#f59e0b"/>
-                <path d="M650 130 l5 13 l13 5 l-13 5 l-5 13 l-5 -13 l-13 -5 l13 -5 Z" fill="#f59e0b"/>
-                <text x="360" y="208" text-anchor="middle" font-family="Arial" font-size="16" fill="#6b21a8">Pinterest + Inteligencia Artificial = tu outfit ideal</text>
-            </svg>
+        <section class="porque" id="beneficios">
+            <div class="contenedor">
+                <h2 class="titulo-seccion">¿Por qué usar OutfitIA?</h2>
+                <p>
+                    Guardas cientos de ideas en Pinterest, pero a la hora de vestirte no
+                    sabes cómo combinarlas. OutfitIA convierte esa inspiración en conjuntos
+                    concretos para que ahorres tiempo, aproveches la ropa que ya tienes y
+                    te veas como siempre quisiste.
+                </p>
+
+                <div class="beneficios">
+                    <div class="tarjeta">
+                        <div class="icono">⏱️</div>
+                        <h3>Ahorra tiempo cada mañana</h3>
+                        <p>Recibe outfits listos en segundos, sin pensar demasiado.</p>
+                    </div>
+                    <div class="tarjeta">
+                        <div class="icono">🎯</div>
+                        <h3>Recomendaciones a tu medida</h3>
+                        <p>La IA aprende de tus pines y propone looks que van con tu estilo.</p>
+                    </div>
+                    <div class="tarjeta">
+                        <div class="icono">🌦️</div>
+                        <h3>Para cada ocasión y clima</h3>
+                        <p>Filtra sugerencias para escuela, trabajo, fiesta o un día lluvioso.</p>
+                    </div>
+                    <div class="tarjeta">
+                        <div class="icono">👗</div>
+                        <h3>Aprovecha tu ropa</h3>
+                        <p>Descubre nuevas combinaciones con prendas que ya tienes.</p>
+                    </div>
+                </div>
+            </div>
         </section>
 
-        <section>
-            <p>
-                OutfitIA se conecta a tus tableros de Pinterest, aprende qué colores,
-                prendas y tendencias te gustan, y usa inteligencia artificial para
-                proponerte combinaciones de ropa listas para usar, según la ocasión
-                y el clima del día.
-            </p>
-            <p>
-                <strong>Deja de pensar qué ponerte.</strong>
-                Conecta tu Pinterest y descubre hoy mismo tu próximo outfit favorito.
-            </p>
+        <section class="cta">
+            <h2>Tu próximo outfit favorito te está esperando</h2>
+            <p>Únete a la lista de espera y sé de los primeros en probar OutfitIA.</p>
+            <a href="#" class="boton">Conoce más</a>
         </section>
 
-        <section>
-            <h2>¿Por qué usar OutfitIA?</h2>
-            <p>
-                Guardas cientos de ideas en Pinterest, pero a la hora de vestirte no
-                sabes cómo combinarlas. OutfitIA convierte esa inspiración en conjuntos
-                concretos para que ahorres tiempo, aproveches la ropa que ya tienes y
-                te veas como siempre quisiste.
-            </p>
-
-            <h3>Beneficios</h3>
-            <ul>
-                <li><strong>Ahorra tiempo cada mañana:</strong> recibe outfits listos en segundos, sin pensar demasiado.</li>
-                <li><strong>Recomendaciones a tu medida:</strong> la IA aprende de tus pines y propone looks que van con tu estilo.</li>
-                <li><strong>Para cada ocasión y clima:</strong> filtra sugerencias para escuela, trabajo, fiesta o un día lluvioso.</li>
-                <li><strong>Aprovecha tu ropa:</strong> descubre nuevas combinaciones con prendas que ya tienes y compra con más intención.</li>
-            </ul>
+        <section class="contacto" id="contacto">
+            <div class="contenedor">
+                <h2 class="titulo-seccion">Contacto</h2>
+                <div class="datos">
+                    <div class="dato">
+                        <div class="icono">📧</div>
+                        <strong>Correo</strong>
+                        <span>hola@outfitia.com</span>
+                    </div>
+                    <div class="dato">
+                        <div class="icono">📱</div>
+                        <strong>Teléfono</strong>
+                        <span>618 123 4567</span>
+                    </div>
+                    <div class="dato">
+                        <div class="icono">📍</div>
+                        <strong>Ubicación</strong>
+                        <span>Victoria de Durango, Dgo., México</span>
+                    </div>
+                </div>
+            </div>
         </section>
     </main>
+
+    <footer>
+        © 2026 OutfitIA · Proyecto académico de Administración de Proyectos de TI · UTD
+    </footer>
 </body>
 </html>
