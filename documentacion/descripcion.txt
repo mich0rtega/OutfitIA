@@ -1,0 +1,22 @@
+NOMBRE DEL PROYECTO
+OutfitIA
+
+PROBLEMA
+Muchas personas guardan cientos de ideas de ropa en sus tableros de Pinterest,
+pero al momento de vestirse no saben cómo combinar las prendas que ya tienen.
+Esto les hace perder tiempo cada mañana, repetir siempre los mismos conjuntos
+y comprar ropa que después no usan.
+
+OBJETIVO
+Desarrollar una aplicación que se conecte a los tableros de Pinterest del
+usuario y, mediante inteligencia artificial, genere outfits personalizados de
+acuerdo con su estilo, la ocasión y el clima, para que vestirse sea más rápido
+y sencillo.
+
+DESCRIPCIÓN
+OutfitIA es una aplicación que analiza los pines guardados por el usuario para
+identificar su estilo (colores, prendas y tendencias que más le gustan). Con
+esa información, la inteligencia artificial propone combinaciones de ropa
+listas para usar, que el usuario puede guardar como favoritas, calificar y
+consultar en cualquier momento. La app también permite filtrar sugerencias por
+ocasión (escuela, trabajo, fiesta, casual) y tomar en cuenta el clima del día.
